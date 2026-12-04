@@ -1,0 +1,455 @@
+.book-management {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 4px;
+    color: #1e293b;
+}
+
+/* Tiêu đề trang */
+.book-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.book-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.book-heading-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.book-heading-text h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #172033;
+    letter-spacing: -0.3px;
+}
+
+.book-heading-text p {
+    margin: 6px 0 0;
+    color: #8992a3;
+    font-size: 14px;
+}
+
+.book-add-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    background: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.book-add-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* Thẻ thống kê */
+.book-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.book-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.book-summary-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+.book-summary-icon.blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.book-summary-icon.green {
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.book-summary-icon.orange {
+    color: #d97706;
+    background: #fffbeb;
+}
+
+.book-summary-card p {
+    margin: 0 0 6px;
+    color: #8992a3;
+    font-size: 13px;
+}
+
+.book-summary-card h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* Khu vực bảng */
+.book-table-section {
+    overflow: hidden;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.book-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 21px 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.book-table-toolbar h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.book-table-toolbar p {
+    margin: 6px 0 0;
+    color: #8992a3;
+    font-size: 12px;
+}
+
+.book-search-form {
+    display: flex;
+    gap: 8px;
+    width: min(100%, 390px);
+}
+
+.book-search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 39px;
+    padding: 0 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 7px;
+    outline: none;
+    color: #334155;
+    font-size: 13px;
+}
+
+.book-search-form input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.book-search-form button {
+    height: 39px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    background: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.book-search-form button:hover {
+    background: #1e293b;
+}
+
+/* Bảng dữ liệu */
+.book-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.book-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.book-management-table thead {
+    background: #f8fafc;
+}
+
+.book-management-table th {
+    padding: 15px 18px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.book-management-table td {
+    padding: 16px 18px;
+    border-top: 1px solid #f0f2f5;
+    color: #526071;
+    font-size: 13px;
+}
+
+.book-management-table tbody tr {
+    transition: background 0.15s;
+}
+
+.book-management-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.book-management-table .book-id {
+    color: #8992a3;
+    font-weight: 600;
+}
+
+.book-management-table .book-title-cell {
+    max-width: 260px;
+    overflow: hidden;
+    color: #263244;
+    font-weight: 600;
+    text-overflow: ellipsis;
+}
+
+.book-category-tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: #2563eb;
+    background: #eff6ff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.book-quantity {
+    display: inline-block;
+    min-width: 30px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: #059669;
+    background: #ecfdf5;
+    text-align: center;
+    font-weight: 700;
+}
+
+.book-quantity.out-of-stock {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* Nút thao tác */
+.book-management-table .book-col-action {
+    width: 120px;
+    text-align: center;
+}
+
+.book-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.book-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.book-action-edit {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.book-action-edit:hover {
+    background: #dbeafe;
+}
+
+.book-action-delete {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.book-action-delete:hover {
+    background: #fee2e2;
+}
+
+.book-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Trạng thái tải dữ liệu / rỗng */
+.book-table-state {
+    display: flex;
+    min-height: 250px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8992a3;
+}
+
+.book-table-state p {
+    margin: 9px 0 0;
+    font-size: 13px;
+}
+
+.book-table-state h3 {
+    margin: 10px 0 0;
+    color: #344054;
+    font-size: 16px;
+}
+
+.book-empty-icon {
+    color: #cbd5e1;
+    font-size: 38px;
+}
+
+.book-loading-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: bookSpin 0.7s linear infinite;
+}
+
+@keyframes bookSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Phân trang */
+.book-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+.book-pagination button {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    color: #475569;
+    background: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.book-pagination button:hover:not(:disabled) {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.book-pagination button.active {
+    border-color: #2563eb;
+    color: #fff;
+    background: #2563eb;
+}
+
+.book-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .book-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .book-table-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .book-search-form {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .book-page-heading {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .book-add-button {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .book-heading-text h1 {
+        font-size: 21px;
+    }
+
+    .book-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-page-heading h1 {
+        font-size: 21px;
+    }
+
+    .book-modal-footer {
+        padding: 14px 18px;
+    }
+}

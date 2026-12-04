@@ -1,0 +1,162 @@
+.ob-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--ob-border);
+    margin-top: 60px;
+    color: var(--ob-text-dark);
+    font-size: 13.5px;
+}
+
+/* Partners */
+.ob-partners-section {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 24px 0;
+    text-align: center;
+}
+
+.ob-partners-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.ob-partners-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    font-weight: 800;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Footer Main */
+.ob-footer-main {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding: 48px 20px;
+}
+
+.ob-footer-col h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.ob-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ob-footer-col a {
+    color: var(--ob-text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.ob-footer-col a:hover {
+    color: var(--ob-primary);
+}
+
+.ob-footer-desc {
+    color: var(--ob-text-muted);
+    line-height: 1.6;
+    margin: 14px 0 20px;
+    font-size: 13px;
+}
+
+.ob-support-title {
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.ob-support-btn {
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: center;
+    justify-content: center;
+}
+
+.ob-support-info,
+.ob-support-time {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 4px 0;
+}
+
+.ob-tag-mini {
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+/* Footer Bottom */
+.ob-footer-bottom {
+    background: #faf8f5;
+    border-top: 1px solid var(--ob-border);
+    padding: 16px 0;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+
+/* Partner icons */
+.ob-partners-logos .ob-partner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 100px;
+    font-weight: 700;
+    text-align: center;
+    transition: transform 0.25s ease;
+}
+
+.ob-partners-logos .ob-partner svg {
+    font-size: 28px;
+}
+
+.ob-partners-logos .ob-partner:hover {
+    transform: translateY(-4px);
+}
+
+.ob-partner.fahasa {
+    color: #d71920;
+}
+
+.ob-partner.tiki {
+    color: #1677ff;
+}
+
+.ob-partner.viettelpost {
+    color: #e53935;
+}
+
+.ob-partner.vnpay {
+    color: #005baa;
+}
+
+.ob-partner.momo {
+    color: #a50064;
+}
+
+/* Community icon */
+.ob-community-icon {
+    margin-right: 8px;
+    color: #e74c3c;
+}

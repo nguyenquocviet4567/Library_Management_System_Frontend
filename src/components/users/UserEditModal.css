@@ -1,0 +1,56 @@
+
+
+/* Nút cái bút ở góc phải input */
+.user-edit-modal-card .btn-toggle-edit {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.user-edit-modal-card .btn-toggle-edit:hover {
+    background: #e2e8f0;
+    color: #2563eb;
+}
+
+/* Nút khi đang ở trạng thái kích hoạt (Active) */
+.user-edit-modal-card .btn-toggle-edit.active {
+    background: #eff6ff;
+    color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+/* Khoảng trống bên phải cho input để không bị đè chữ lên cái bút */
+.user-edit-modal-card .input-with-icon input {
+    padding-right: 44px !important;
+}
+
+/* Trạng thái bị khóa (chưa nhấn cái bút) */
+.user-edit-modal-card .input-with-icon.editable-disabled input {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #64748b !important;
+    cursor: not-allowed;
+    user-select: none;
+}
+
+/* Trạng thái mở khóa (đã nhấn cái bút) */
+.user-edit-modal-card .input-with-icon.editable-active input {
+    background-color: #ffffff !important;
+    border-color: #3b82f6 !important;
+    color: #0f172a !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
+}

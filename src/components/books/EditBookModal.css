@@ -1,0 +1,50 @@
+.edit-icon {
+    color: #d97706;
+    background: #fffbeb;
+}
+
+.book-btn-update {
+    color: #fff;
+    background: #d97706;
+}
+
+.book-btn-update:hover {
+    background: #b45309;
+}
+
+.book-btn-update:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.book-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    outline: none;
+    color: #263244;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.book-form-group select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.book-form-group select:disabled {
+    color: #8992a3;
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.book-category-error {
+    margin: 2px 0 0;
+    color: #dc2626;
+    font-size: 12px;
+}

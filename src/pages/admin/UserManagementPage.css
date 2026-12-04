@@ -1,0 +1,595 @@
+/* =========================================================
+   TRANG QUẢN LÝ ĐỘC GIẢ
+   ========================================================= */
+.user-management-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    color: #263244;
+}
+
+/* Heading dạng card */
+.page-action-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 26px;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.title-box h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.title-box h2 svg {
+    padding: 8px;
+    box-sizing: content-box;
+    border-radius: 10px;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.title-box p {
+    margin: 0;
+    color: #8992a3;
+    font-size: 14px;
+}
+
+/* Ô tìm kiếm */
+.search-box {
+    position: relative;
+    width: 340px;
+    max-width: 100%;
+}
+
+.search-box .search-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.search-box input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #263244;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.search-box input::placeholder {
+    color: #a0a9b8;
+}
+
+.search-box input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* =========================================================
+   BẢNG (phẳng, không tô màu)
+   ========================================================= */
+.table-responsive-card {
+    overflow-x: auto;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.user-table th {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e8edf3;
+    background: #fff;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.user-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid #f0f2f5;
+    color: #526071;
+    font-size: 14px;
+}
+
+.user-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.user-table .text-center {
+    text-align: center;
+}
+
+.user-table .py-6 {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    color: #94a3b8;
+}
+
+.user-username {
+    color: #263244;
+    font-weight: 600;
+}
+
+/* Badge vai trò: chỉ viền + chữ, không nền */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.role-badge.badge-admin {
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+.role-badge.badge-user {
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+
+/* Nút thao tác */
+.action-buttons-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-action.btn-edit {
+    color: #2563eb;
+}
+
+.btn-action.btn-edit:hover {
+    border-color: #2563eb;
+}
+
+.btn-action.btn-delete {
+    color: #dc2626;
+}
+
+.btn-action.btn-delete:hover {
+    border-color: #dc2626;
+}
+
+/* Phân trang */
+.pagination-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-page {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-page:hover:not(:disabled) {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.btn-page:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    color: #8992a3;
+    font-size: 13px;
+}
+
+.page-indicator strong {
+    color: #263244;
+}
+
+/* =========================================================
+   MODAL CHỈNH SỬA ĐỘC GIẢ
+   (scope bằng :has để không đụng modal-overlay của trang khác)
+   ========================================================= */
+.modal-overlay:has(.user-edit-modal-card) {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+.user-edit-modal-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 580px;
+    max-height: calc(100vh - 40px);
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    animation: userModalShow 0.2s ease;
+}
+
+@keyframes userModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-edit-modal-card .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.modal-title-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.modal-header-icon {
+    padding: 10px;
+    box-sizing: content-box;
+    border-radius: 12px;
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.modal-title-box h3 {
+    margin: 0 0 3px;
+    color: #172033;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.username-subtitle {
+    color: #8992a3;
+    font-size: 13px;
+}
+
+.btn-close-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-close-modal:hover {
+    background: #e2e8f0;
+}
+
+/* Thân form */
+.user-edit-modal-card .modal-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 22px 24px 0;
+    overflow-y: auto;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.section-title svg {
+    color: #2563eb;
+}
+
+/* Thẻ chọn quyền ADMIN */
+.role-checkbox-card {
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.role-checkbox-card:has(input:checked) {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.checkbox-label input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.role-info-text strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #263244;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.role-info-text p {
+    margin: 0;
+    color: #8992a3;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+/* Lưới form */
+.form-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.user-edit-modal-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.user-edit-modal-card .form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.label-with-badge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.optional-badge {
+    padding: 2px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    color: #8992a3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Input có icon bên trái */
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon .input-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.input-with-icon input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 43px;
+    padding: 0 13px 0 40px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #263244;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.input-with-icon input::placeholder {
+    color: #a0a9b8;
+}
+
+.input-with-icon input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.input-with-icon:focus-within .input-icon {
+    color: #2563eb;
+}
+
+/* Footer (dính đáy khi form dài) */
+.modal-footer-actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 0 -24px;
+    padding: 16px 24px;
+    border-top: 1px solid #edf0f4;
+    background: #fff;
+}
+
+.modal-footer-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 105px;
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancel {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.btn-cancel:hover:not(:disabled) {
+    background: #cbd5e1;
+}
+
+.btn-save {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-save:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.modal-footer-actions button:disabled,
+.btn-close-modal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spin-icon {
+    animation: userSpin 0.8s linear infinite;
+}
+
+@keyframes userSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+    .page-action-header {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .title-box h2 {
+        font-size: 21px;
+    }
+
+    .user-table {
+        min-width: 800px;
+    }
+}
+
+@media (max-width: 560px) {
+    .form-grid-2col {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-overlay:has(.user-edit-modal-card) {
+        padding: 12px;
+    }
+
+    .user-edit-modal-card .modal-header,
+    .user-edit-modal-card .modal-form-body {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .modal-footer-actions {
+        margin: 0 -18px;
+        padding: 14px 18px;
+    }
+}

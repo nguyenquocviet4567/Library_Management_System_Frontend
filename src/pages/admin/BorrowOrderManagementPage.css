@@ -1,0 +1,610 @@
+
+.borrow-order-page {
+    --bo-primary: #4f46e5;
+    --bo-primary-hover: #4338ca;
+    --bo-text: #1e293b;
+    --bo-muted: #64748b;
+    --bo-border: #e2e8f0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    color: var(--bo-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* Header and filters */
+.borrow-order-page .bo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--bo-border);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+}
+
+.borrow-order-page .bo-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.borrow-order-page .bo-title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.borrow-order-page .bo-subtitle {
+    margin: 0;
+    color: var(--bo-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.borrow-order-page .bo-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    background: #f1f5f9;
+    border: 1px solid #e9eef5;
+    border-radius: 12px;
+}
+
+.borrow-order-page .bo-filter-btn {
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.borrow-order-page .bo-filter-btn:hover {
+    background: #fff;
+    color: var(--bo-primary);
+}
+
+.borrow-order-page .bo-filter-btn.active {
+    background: #fff;
+    color: var(--bo-primary);
+    box-shadow: 0 2px 6px rgb(15 23 42 / 8%);
+}
+
+/* Table */
+.borrow-order-page .bo-table-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--bo-border);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgb(15 23 42 / 4%);
+}
+
+.borrow-order-page .bo-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.borrow-order-page .bo-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 13px;
+}
+
+.borrow-order-page .bo-table thead {
+    background: #f8fafc;
+}
+
+.borrow-order-page .bo-table th {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--bo-border);
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.borrow-order-page .bo-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+    vertical-align: middle;
+}
+
+.borrow-order-page .bo-table tbody tr {
+    transition: background .18s ease;
+}
+
+.borrow-order-page .bo-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.borrow-order-page .bo-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.borrow-order-page .bo-order-id {
+    color: #4338ca !important;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.borrow-order-page .bo-reader {
+    color: #1e293b !important;
+    font-weight: 700;
+}
+
+.borrow-order-page .bo-quantity {
+    color: #334155 !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.borrow-order-page .bo-date {
+    color: #64748b !important;
+    white-space: nowrap;
+}
+
+.borrow-order-page .bo-due-date {
+    color: #334155 !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.borrow-order-page .bo-actions-heading {
+    text-align: center;
+}
+
+.borrow-order-page .bo-actions-cell {
+    min-width: 250px;
+    text-align: center;
+}
+
+/* Status badges */
+.borrow-order-page .bo-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.borrow-order-page .bo-status::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.borrow-order-page .bo-status.pending {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.borrow-order-page .bo-status.approved {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.borrow-order-page .bo-status.returned {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.borrow-order-page .bo-status.rejected {
+    border-color: #fecdd3;
+    background: #fff1f2;
+    color: #be123c;
+}
+
+/* Actions: 2 cột cố định, mọi nút cùng kích thước nên các hàng luôn thẳng hàng */
+.borrow-order-page .bo-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 108px);
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.borrow-order-page .bo-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.borrow-order-page .bo-action-btn:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+/* Nút chính: nền đặc */
+.borrow-order-page .bo-action-btn.approve {
+    background: #059669;
+    color: #fff;
+}
+
+.borrow-order-page .bo-action-btn.approve:hover {
+    background: #047857;
+    box-shadow: 0 3px 8px rgb(5 150 105 / 22%);
+}
+
+.borrow-order-page .bo-action-btn.return {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.borrow-order-page .bo-action-btn.return:hover {
+    background: #4338ca;
+    box-shadow: 0 3px 8px rgb(79 70 229 / 22%);
+}
+
+/* Nút phụ: nền trắng, viền màu */
+.borrow-order-page .bo-action-btn.reject {
+    background: #fff;
+    border-color: #fecdd3;
+    color: #be123c;
+}
+
+.borrow-order-page .bo-action-btn.reject:hover {
+    background: #fff1f2;
+    border-color: #fda4af;
+}
+
+.borrow-order-page .bo-action-btn.extend {
+    background: #fff;
+    border-color: #fed7aa;
+    color: #c2410c;
+}
+
+.borrow-order-page .bo-action-btn.extend:hover {
+    background: #fff7ed;
+    border-color: #fdba74;
+}
+
+.borrow-order-page .bo-no-action {
+    grid-column: 1 / -1;
+    color: #94a3b8;
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Loading and empty state */
+.borrow-order-page .bo-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 220px;
+    padding: 30px;
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
+
+.borrow-order-page .bo-message-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: #eef2ff;
+    color: #6366f1;
+    font-size: 25px;
+}
+
+.borrow-order-page .bo-message p {
+    margin: 0;
+}
+
+/* Pagination */
+.borrow-order-page .bo-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.borrow-order-page .bo-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.borrow-order-page .bo-page-btn:hover:not(:disabled) {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+.borrow-order-page .bo-page-btn:disabled {
+    background: #f8fafc;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.borrow-order-page .bo-page-info {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.borrow-order-page .bo-page-info strong {
+    color: #334155;
+}
+
+/* Due date modal */
+.bo-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(15 23 42 / 55%);
+    backdrop-filter: blur(5px);
+    animation: bo-overlay-appear .18s ease;
+}
+
+.bo-modal {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px;
+    border: 1px solid rgb(226 232 240 / 80%);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 22%);
+    animation: bo-modal-appear .22s ease;
+}
+
+.bo-modal-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.bo-modal-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 22px;
+}
+
+.bo-modal-title {
+    margin: 2px 0 7px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.bo-modal-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.bo-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.bo-modal-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.bo-modal-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.bo-modal-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgb(99 102 241 / 12%);
+}
+
+.bo-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 5px;
+}
+
+.bo-modal-btn {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.bo-modal-btn:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.bo-modal-btn.confirm {
+    border-color: #4f46e5;
+    background: #4f46e5;
+    color: #fff;
+}
+
+.bo-modal-btn.confirm:hover:not(:disabled) {
+    border-color: #4338ca;
+    background: #4338ca;
+    box-shadow: 0 4px 10px rgb(79 70 229 / 20%);
+}
+
+.bo-modal-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@keyframes bo-overlay-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bo-modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .borrow-order-page .bo-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .borrow-order-page .bo-filters {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 640px) {
+    .borrow-order-page {
+        gap: 16px;
+    }
+
+    .borrow-order-page .bo-toolbar {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .borrow-order-page .bo-title {
+        font-size: 19px;
+    }
+
+    .borrow-order-page .bo-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .borrow-order-page .bo-filter-btn {
+        padding: 10px 7px;
+        font-size: 11px;
+    }
+
+    .borrow-order-page .bo-table-card {
+        border-radius: 14px;
+    }
+
+    .borrow-order-page .bo-pagination {
+        gap: 8px;
+    }
+
+    .borrow-order-page .bo-page-btn {
+        min-height: 38px;
+        padding: 0 11px;
+    }
+
+    .bo-modal {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .bo-modal-title {
+        font-size: 16px;
+    }
+
+    .bo-modal-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bo-modal-btn {
+        padding: 0 10px;
+    }
+}

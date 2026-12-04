@@ -1,0 +1,391 @@
+/* =========================
+   HERO BANNER
+========================= */
+.ob-hero-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 44px;
+    min-height: 440px;
+    padding: 48px;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        radial-gradient(
+            circle at 8% 100%,
+            rgba(220, 168, 117, 0.15),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #f3f5ed, #faf7f0);
+}
+
+.ob-hero-left {
+    position: relative;
+    z-index: 2;
+}
+
+.ob-badge-discount {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border: 1px solid rgba(220, 168, 117, 0.35);
+    border-radius: 999px;
+    background: #fffaf2;
+    color: #976535;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ob-badge-discount svg {
+    color: #c48b4d;
+}
+
+.ob-hero-title {
+    max-width: 600px;
+    margin: 24px 0 16px;
+    color: #24382e;
+    font-size: clamp(34px, 4vw, 49px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.ob-hero-title span {
+    display: block;
+    color: var(--ob-primary);
+}
+
+.ob-hero-subtitle {
+    margin: 0 0 12px;
+    color: #40594b;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.7;
+}
+
+.ob-hero-desc {
+    max-width: 530px;
+    margin: 0;
+    color: #718076;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.ob-hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.ob-btn-primary,
+.ob-btn-secondary {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ob-btn-primary {
+    background: var(--ob-primary);
+    color: #fff;
+    box-shadow: 0 7px 18px rgba(36, 92, 70, 0.14);
+}
+
+.ob-btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--ob-primary-dark);
+    box-shadow: 0 10px 24px rgba(36, 92, 70, 0.2);
+}
+
+.ob-btn-secondary {
+    border-color: #dce3d9;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--ob-primary);
+}
+
+.ob-btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--ob-primary);
+    background: #fff;
+}
+
+.ob-hero-checkmarks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 27px;
+}
+
+.ob-hero-checkmarks span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #66756a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ob-hero-checkmarks svg {
+    color: var(--ob-primary);
+}
+
+/* Hero image */
+.ob-hero-right {
+    position: relative;
+    min-width: 0;
+}
+
+.ob-hero-img {
+    display: block;
+    width: 100%;
+    height: 345px;
+    border-radius: 22px;
+    object-fit: cover;
+    box-shadow: 0 20px 45px rgba(44, 58, 45, 0.15);
+}
+
+.ob-hero-floating-card {
+    position: absolute;
+    right: -15px;
+    bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    max-width: calc(100% - 10px);
+    padding: 15px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 32px rgba(30, 50, 35, 0.12);
+}
+
+.ob-floating-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    background: #edf4eb;
+    color: var(--ob-primary);
+    font-size: 19px;
+}
+
+.ob-hero-floating-card strong {
+    display: block;
+    color: var(--ob-text);
+    font-size: 13px;
+}
+
+.ob-hero-floating-card p {
+    margin: 5px 0 0;
+    color: var(--ob-muted);
+    font-size: 11px;
+}
+
+/* =========================
+   BENEFITS
+========================= */
+.ob-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0 70px;
+}
+
+.ob-benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 20px 17px;
+    border: 1px solid var(--ob-border);
+    border-radius: 16px;
+    background: #fff;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.ob-benefit-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(31, 55, 40, 0.06);
+}
+
+.ob-benefit-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 13px;
+    background: #eef4ed;
+    color: var(--ob-primary);
+    font-size: 18px;
+}
+
+.ob-benefit-item h3 {
+    margin: 0 0 6px;
+    color: var(--ob-text);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.ob-benefit-item p {
+    margin: 0;
+    color: var(--ob-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================
+   BOTTOM CTA
+========================= */
+.ob-catalog-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 75px;
+    padding: 35px 38px;
+    border-radius: 22px;
+    background: linear-gradient(125deg, #edf3e9, #faf5eb);
+}
+
+.ob-catalog-cta > div {
+    min-width: 0;
+}
+
+.ob-catalog-cta h2 {
+    margin: 0;
+    color: var(--ob-text);
+    font-size: clamp(21px, 2.5vw, 28px);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.ob-catalog-cta p {
+    max-width: 650px;
+    margin: 10px 0 0;
+    color: var(--ob-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ob-catalog-cta > .ob-btn-primary {
+    flex-shrink: 0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1000px) {
+    .ob-hero-banner {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 25px;
+        padding: 32px;
+    }
+
+    .ob-hero-img {
+        height: 300px;
+    }
+
+    .ob-hero-checkmarks {
+        gap: 10px 14px;
+    }
+
+    .ob-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ob-hero-banner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 25px 20px;
+        border-radius: 21px;
+    }
+
+    .ob-hero-title {
+        margin-top: 19px;
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .ob-hero-subtitle {
+        font-size: 15px;
+    }
+
+    .ob-hero-desc {
+        font-size: 13px;
+    }
+
+    .ob-hero-img {
+        height: 245px;
+        border-radius: 16px;
+    }
+
+    .ob-hero-floating-card {
+        right: 10px;
+        bottom: 12px;
+        padding: 11px 13px;
+    }
+
+    .ob-hero-checkmarks {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .ob-benefits {
+        gap: 10px;
+        margin: 20px 0 48px;
+    }
+
+    .ob-benefit-item {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 10px;
+    }
+
+    .ob-benefit-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .ob-benefit-item h3 {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .ob-benefit-item p {
+        font-size: 10px;
+    }
+
+    .ob-catalog-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 48px;
+        padding: 25px 20px;
+    }
+
+    .ob-catalog-cta > .ob-btn-primary {
+        width: 100%;
+    }
+}

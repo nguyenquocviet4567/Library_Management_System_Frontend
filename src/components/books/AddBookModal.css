@@ -1,0 +1,230 @@
+.book-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.book-modal {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    animation: bookModalShow 0.2s ease-out;
+}
+
+@keyframes bookModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.book-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.book-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.book-modal-heading h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.book-modal-heading p {
+    margin: 5px 0 0;
+    color: #8992a3;
+    font-size: 13px;
+}
+
+.book-modal-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.add-icon {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.book-modal-close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #8992a3;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.book-modal-close:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.book-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 24px;
+}
+
+.book-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.book-form-group label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.book-form-group label span {
+    color: #e5484d;
+}
+
+.book-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    outline: none;
+    color: #263244;
+    background: #fff;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.book-form-group input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.book-form-group input::placeholder {
+    color: #aab2bf;
+}
+
+.book-form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.book-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 24px;
+    border-top: 1px solid #edf0f4;
+    background: #fafbfc;
+}
+
+.book-modal-footer button {
+    min-width: 105px;
+    height: 40px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.book-modal-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.book-btn-cancel {
+    color: #475467;
+    background: #eef0f3;
+}
+
+.book-btn-cancel:hover {
+    background: #e1e5ea;
+}
+
+.book-btn-submit {
+    color: #fff;
+    background: #2563eb;
+}
+
+.book-btn-submit:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 480px) {
+    .book-modal-header,
+    .book-modal-body {
+        padding: 18px;
+    }
+
+    .book-form-row {
+        flex-direction: column;
+    }
+}
+
+.book-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    outline: none;
+    color: #263244;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.book-form-group select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.book-form-group select:disabled {
+    color: #8992a3;
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.book-category-error {
+    margin: 2px 0 0;
+    color: #dc2626;
+    font-size: 12px;
+}

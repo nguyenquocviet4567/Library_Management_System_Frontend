@@ -1,0 +1,695 @@
+/* =========================
+   PAGE
+========================= */
+.rent-guide-page {
+    --guide-primary: #245c46;
+    --guide-primary-dark: #174532;
+    --guide-text: #25382e;
+    --guide-muted: #748078;
+    --guide-border: #e7ece5;
+
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 30px 0 75px;
+    color: var(--guide-text);
+}
+
+.rent-guide-page * {
+    box-sizing: border-box;
+}
+
+.rent-guide-page a {
+    text-decoration: none;
+}
+
+/* =========================
+   HERO
+========================= */
+.rent-guide-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    min-height: 420px;
+    gap: 35px;
+    padding: 40px 45px;
+    overflow: hidden;
+    border-radius: 25px;
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(222, 190, 145, 0.24),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #f1f5ec, #faf6ed);
+}
+
+.rent-guide-breadcrumb {
+    position: absolute;
+    top: 22px;
+    left: 45px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: #9aa49b;
+    font-size: 12px;
+}
+
+.rent-guide-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--guide-primary);
+}
+
+.rent-guide-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.rent-guide-hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 24px;
+}
+
+.rent-guide-eyebrow {
+    display: inline-block;
+    color: #a77a4a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.rent-guide-hero h1 {
+    margin: 18px 0;
+    color: var(--guide-text);
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+}
+
+.rent-guide-hero h1 span {
+    display: block;
+    color: var(--guide-primary);
+}
+
+.rent-guide-hero-content > p {
+    max-width: 530px;
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.rent-guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.rent-guide-primary,
+.rent-guide-secondary {
+    display: inline-flex;
+    min-height: 47px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 19px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 750;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.rent-guide-primary {
+    background: var(--guide-primary);
+    color: #fff;
+}
+
+.rent-guide-primary:hover {
+    transform: translateY(-2px);
+    background: var(--guide-primary-dark);
+}
+
+.rent-guide-secondary {
+    border-color: #dce4d8;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--guide-primary);
+}
+
+.rent-guide-secondary:hover {
+    transform: translateY(-2px);
+    background: #fff;
+}
+
+.rent-guide-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 24px;
+}
+
+.rent-guide-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #637368;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.rent-guide-trust svg {
+    color: var(--guide-primary);
+}
+
+/* Hero illustration */
+.rent-guide-hero-illustration {
+    position: relative;
+    display: grid;
+    min-height: 270px;
+    place-items: center;
+}
+
+.rent-guide-book-circle {
+    display: grid;
+    width: 205px;
+    height: 205px;
+    place-items: center;
+    border: 1px solid rgba(36, 92, 70, 0.1);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.63);
+    color: var(--guide-primary);
+    font-size: 85px;
+    box-shadow: 0 15px 50px rgba(35, 72, 49, 0.08);
+}
+
+.rent-guide-float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(35, 60, 40, 0.1);
+    color: var(--guide-primary);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.guide-card-top {
+    top: 32px;
+    right: -5px;
+}
+
+.guide-card-bottom {
+    bottom: 30px;
+    left: -5px;
+}
+
+.rent-guide-float-card svg {
+    font-size: 17px;
+}
+
+/* =========================
+   INTRO
+========================= */
+.rent-guide-intro {
+    max-width: 650px;
+    margin: 75px auto 42px;
+    text-align: center;
+}
+
+.rent-guide-intro h2,
+.rent-guide-faq-heading h2 {
+    margin: 12px 0;
+    color: var(--guide-text);
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.rent-guide-intro > p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================
+   STEP TIMELINE
+========================= */
+.rent-guide-steps {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.rent-guide-step {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px;
+}
+
+.rent-guide-step-visual {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.rent-guide-step-icon {
+    display: grid;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid #dce8d9;
+    border-radius: 18px;
+    background: #eff5eb;
+    color: var(--guide-primary);
+    font-size: 22px;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.rent-guide-step:hover .rent-guide-step-icon {
+    transform: translateY(-3px);
+    background: #e2eedf;
+}
+
+.rent-guide-step-line {
+    width: 2px;
+    min-height: 55px;
+    flex: 1;
+    margin: 10px 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        #d7e2d4 0,
+        #d7e2d4 5px,
+        transparent 5px,
+        transparent 10px
+    );
+}
+
+.rent-guide-step-content {
+    margin-bottom: 30px;
+    padding: 25px 28px;
+    border: 1px solid var(--guide-border);
+    border-radius: 17px;
+    background: #fff;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rent-guide-step-content:hover {
+    transform: translateX(3px);
+    box-shadow: 0 10px 30px rgba(35, 60, 40, 0.05);
+}
+
+.rent-guide-step-number {
+    color: #a77a4a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rent-guide-step-content h3 {
+    margin: 9px 0 11px;
+    color: var(--guide-text);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.rent-guide-step-content > p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.rent-guide-step-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    color: var(--guide-primary);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.rent-guide-step-link:hover {
+    color: #a77a4a;
+}
+
+/* =========================
+   NOTE
+========================= */
+.rent-guide-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding: 25px;
+    border: 1px solid #eee4d3;
+    border-radius: 17px;
+    background: #fcf8ef;
+}
+
+.rent-guide-note-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 13px;
+    background: #f4ead5;
+    color: #a77a3e;
+    font-size: 19px;
+}
+
+.rent-guide-note h3 {
+    margin: 3px 0 12px;
+    color: var(--guide-text);
+    font-size: 16px;
+}
+
+.rent-guide-note ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 19px;
+    color: var(--guide-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================
+   FAQ
+========================= */
+.rent-guide-faq {
+    margin-top: 80px;
+}
+
+.rent-guide-faq-heading {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.rent-guide-faq-heading h2 {
+    margin-bottom: 0;
+}
+
+.rent-guide-faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rent-guide-faq-card {
+    padding: 24px;
+    border: 1px solid var(--guide-border);
+    border-radius: 17px;
+    background: #fff;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rent-guide-faq-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(35, 60, 40, 0.06);
+}
+
+.rent-guide-faq-card > svg {
+    color: var(--guide-primary);
+    font-size: 22px;
+}
+
+.rent-guide-faq-card h3 {
+    margin: 17px 0 10px;
+    color: var(--guide-text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.rent-guide-faq-card p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =========================
+   FINAL CTA
+========================= */
+.rent-guide-final-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 75px;
+    padding: 35px;
+    border-radius: 22px;
+    background: linear-gradient(125deg, #edf4e9, #f8f3e9);
+}
+
+.rent-guide-final-cta > div:first-child {
+    min-width: 0;
+}
+
+.rent-guide-final-cta > div:first-child > span {
+    color: #a77a4a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rent-guide-final-cta h2 {
+    max-width: 520px;
+    margin: 12px 0;
+    color: var(--guide-text);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.rent-guide-final-cta p {
+    margin: 0;
+    color: var(--guide-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.rent-guide-final-actions {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+}
+
+.rent-guide-back {
+    color: var(--guide-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rent-guide-back:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 850px) {
+    .rent-guide-hero {
+        grid-template-columns: 1fr;
+        padding: 45px 30px 30px;
+    }
+
+    .rent-guide-breadcrumb {
+        left: 30px;
+    }
+
+    .rent-guide-hero-illustration {
+        min-height: 220px;
+    }
+
+    .rent-guide-book-circle {
+        width: 165px;
+        height: 165px;
+        font-size: 65px;
+    }
+
+    .guide-card-top {
+        right: 10%;
+        top: 10px;
+    }
+
+    .guide-card-bottom {
+        bottom: 8px;
+        left: 10%;
+    }
+
+    .rent-guide-faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rent-guide-faq-card {
+        padding: 22px;
+    }
+
+    .rent-guide-final-cta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .rent-guide-final-actions {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .rent-guide-final-actions .rent-guide-primary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .rent-guide-page {
+        width: calc(100% - 28px);
+        padding-top: 18px;
+        padding-bottom: 45px;
+    }
+
+    .rent-guide-hero {
+        gap: 15px;
+        padding: 50px 20px 25px;
+        border-radius: 20px;
+    }
+
+    .rent-guide-breadcrumb {
+        top: 19px;
+        left: 20px;
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .rent-guide-hero h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .rent-guide-hero-content > p {
+        font-size: 13px;
+    }
+
+    .rent-guide-hero-actions {
+        flex-direction: column;
+    }
+
+    .rent-guide-primary,
+    .rent-guide-secondary {
+        width: 100%;
+    }
+
+    .rent-guide-trust {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .rent-guide-hero-illustration {
+        min-height: 205px;
+    }
+
+    .rent-guide-book-circle {
+        width: 145px;
+        height: 145px;
+        font-size: 55px;
+    }
+
+    .rent-guide-float-card {
+        padding: 11px;
+        font-size: 10px;
+    }
+
+    .rent-guide-intro {
+        margin: 50px auto 30px;
+    }
+
+    .rent-guide-intro h2,
+    .rent-guide-faq-heading h2 {
+        font-size: 27px;
+    }
+
+    .rent-guide-intro > p {
+        font-size: 13px;
+    }
+
+    .rent-guide-step {
+        grid-template-columns: 43px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .rent-guide-step-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        font-size: 16px;
+    }
+
+    .rent-guide-step-content {
+        margin-bottom: 22px;
+        padding: 19px 16px;
+    }
+
+    .rent-guide-step-content h3 {
+        font-size: 17px;
+    }
+
+    .rent-guide-step-content > p {
+        font-size: 12px;
+    }
+
+    .rent-guide-note {
+        gap: 12px;
+        padding: 18px 14px;
+    }
+
+    .rent-guide-note-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .rent-guide-note h3 {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .rent-guide-note ul {
+        padding-left: 16px;
+        font-size: 11px;
+    }
+
+    .rent-guide-faq {
+        margin-top: 55px;
+    }
+
+    .rent-guide-final-cta {
+        margin-top: 50px;
+        padding: 25px 20px;
+    }
+
+    .rent-guide-final-cta h2 {
+        font-size: 22px;
+    }
+}

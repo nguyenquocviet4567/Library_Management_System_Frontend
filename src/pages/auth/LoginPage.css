@@ -1,0 +1,650 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+
+:root {
+    --login-primary: #2563eb;
+    --login-primary-hover: #1d4ed8;
+    --login-primary-light: rgba(37, 99, 235, 0.14);
+    --login-accent: #60a5fa;
+    --login-text-dark: #0f172a;
+    --login-text-muted: #64748b;
+    --login-border-color: #cbd5e1;
+    --login-radius-xl: 28px;
+    --login-radius-md: 13px;
+}
+
+/* ===== NỀN TỔNG THỂ & HIỆU ỨNG ĐỘNG ===== */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #172554 100%);
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+    box-sizing: border-box;
+}
+
+.login-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    pointer-events: none;
+    animation: orbFloat 9s ease-in-out infinite alternate;
+}
+
+.login-orb-1 {
+    width: 420px;
+    height: 420px;
+    background: rgba(37, 99, 235, 0.32);
+    top: -120px;
+    left: -80px;
+}
+
+.login-orb-2 {
+    width: 380px;
+    height: 380px;
+    background: rgba(99, 102, 241, 0.25);
+    bottom: -110px;
+    right: -70px;
+    animation-delay: -4.5s;
+}
+
+/* ===== KHUNG CHÍNH 2 CỘT ===== */
+.login-container {
+    width: min(1040px, 100%);
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    border-radius: var(--login-radius-xl);
+    overflow: hidden;
+    box-shadow:
+        0 30px 90px -20px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+    animation: loginCardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== CỘT TRÁI: SHOWCASE ===== */
+.login-showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 42px 44px;
+    color: #ffffff;
+    background: linear-gradient(155deg, #1e3a8a 0%, #1e1b4b 60%, #0f172a 100%);
+    overflow: hidden;
+}
+
+.login-showcase::before,
+.login-showcase::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.login-showcase::before {
+    width: 480px;
+    height: 480px;
+    right: -190px;
+    top: 70px;
+}
+
+.login-showcase::after {
+    width: 340px;
+    height: 340px;
+    right: -120px;
+    top: 140px;
+}
+
+.showcase-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    position: relative;
+    z-index: 2;
+}
+
+.showcase-logo-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.showcase-brand:hover .showcase-logo-box {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.showcase-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.showcase-brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.showcase-brand-name span {
+    color: var(--login-accent);
+}
+
+.showcase-middle {
+    position: relative;
+    z-index: 2;
+    margin: 24px 0;
+}
+
+.showcase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(96, 165, 250, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.showcase-middle h1 {
+    margin: 18px 0 14px;
+    font-size: clamp(30px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.8px;
+}
+
+.showcase-middle h1 span {
+    display: block;
+    background: linear-gradient(135deg, #60a5fa 0%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.showcase-middle > p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.68;
+    max-width: 390px;
+}
+
+/* Minh họa 3 cuốn sách 3D */
+.books-stage {
+    position: relative;
+    height: 175px;
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.stage-book {
+    position: absolute;
+    border-radius: 6px 12px 12px 6px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-book-left {
+    width: 98px;
+    height: 132px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    border-left: 6px solid #78350f;
+    transform: translate(-68px, 10px) rotate(-14deg);
+}
+
+.stage-book-lines {
+    width: 56px;
+    height: 68px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.stage-book-center {
+    width: 108px;
+    height: 146px;
+    background: #f8fafc;
+    color: #1e293b;
+    border-left: 6px solid #cbd5e1;
+    gap: 10px;
+    transform: translate(0, -2px) rotate(-3deg);
+}
+
+.stage-book-center span {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #475569;
+}
+
+.stage-book-right {
+    width: 116px;
+    height: 156px;
+    background: linear-gradient(155deg, #3b82f6 0%, #1d4ed8 100%);
+    border-left: 6px solid #1e40af;
+    color: #ffffff;
+    gap: 5px;
+    transform: translate(68px, 6px) rotate(11deg);
+}
+
+.stage-tag {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #bfdbfe;
+}
+
+.stage-book-right strong {
+    font-size: 13px;
+    letter-spacing: 0.8px;
+}
+
+.stage-book-right small {
+    font-size: 8px;
+    color: #dbeafe;
+}
+
+.books-stage:hover .stage-book-left {
+    transform: translate(-78px, 12px) rotate(-18deg);
+}
+
+.books-stage:hover .stage-book-center {
+    transform: translate(0, -8px) rotate(0deg) scale(1.03);
+}
+
+.books-stage:hover .stage-book-right {
+    transform: translate(78px, 4px) rotate(15deg) scale(1.04);
+}
+
+.showcase-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.status-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulseRing 2s infinite;
+}
+
+/* ===== CỘT PHẢI: FORM ĐĂNG NHẬP ===== */
+.login-form-pane {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 42px;
+    background: #ffffff;
+}
+
+.login-form-box {
+    width: 100%;
+    max-width: 390px;
+}
+
+.mobile-login-brand {
+    display: none;
+}
+
+.login-header {
+    margin-bottom: 26px;
+}
+
+.login-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: var(--login-primary);
+    margin-bottom: 6px;
+}
+
+.login-header h2 {
+    margin: 0;
+    color: var(--login-text-dark);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.login-header p {
+    margin: 8px 0 0;
+    color: var(--login-text-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* ===== THÔNG BÁO LỖI ===== */
+.login-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    border-radius: var(--login-radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    animation: shakeIn 0.35s ease;
+    overflow-wrap: anywhere;
+}
+
+.login-error {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* ===== FORM INPUT ===== */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.login-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.login-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-forgot-link {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--login-primary);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.login-forgot-link:hover {
+    color: var(--login-primary-hover);
+    text-decoration: underline;
+}
+
+.login-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-field-icon {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.login-input-group:focus-within .login-field-icon {
+    color: var(--login-primary);
+}
+
+.login-input-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 42px;
+    border: 1px solid var(--login-border-color);
+    border-radius: var(--login-radius-md);
+    outline: none;
+    background: #f8fafc;
+    color: var(--login-text-dark);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-input-group input::placeholder {
+    color: #94a3b8;
+    font-size: 13.5px;
+}
+
+.login-input-group input:hover:not(:disabled) {
+    border-color: #94a3b8;
+    background: #ffffff;
+}
+
+.login-input-group input:focus {
+    border-color: var(--login-primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px var(--login-primary-light);
+}
+
+.login-input-group input:disabled {
+    cursor: not-allowed;
+    background: #f1f5f9;
+    opacity: 0.7;
+}
+
+.login-password-toggle {
+    position: absolute;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.login-password-toggle:hover:not(:disabled) {
+    background: #f1f5f9;
+    color: var(--login-text-dark);
+}
+
+/* ===== NÚT ĐĂNG NHẬP ===== */
+.login-button {
+    width: 100%;
+    height: 48px;
+    margin-top: 6px;
+    padding: 0 20px;
+    border: none;
+    border-radius: var(--login-radius-md);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 22px -5px rgba(37, 99, 235, 0.4);
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.login-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -5px rgba(37, 99, 235, 0.5);
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+}
+
+.login-button:hover:not(:disabled) .login-btn-arrow {
+    transform: translateX(4px);
+}
+
+.login-btn-arrow {
+    transition: transform 0.2s ease;
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.login-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+/* ===== FOOTER ===== */
+.login-footer {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f5f9;
+    text-align: center;
+    color: var(--login-text-muted);
+    font-size: 13.5px;
+}
+
+.login-footer a {
+    margin-left: 6px;
+    color: var(--login-primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-footer a:hover {
+    color: var(--login-primary-hover);
+    text-decoration: underline;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes loginCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes orbFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(30px, 20px) scale(1.08);
+    }
+}
+
+@keyframes pulseRing {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes shakeIn {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 860px) {
+    .login-container {
+        max-width: 460px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .login-showcase {
+        display: none;
+    }
+
+    .login-form-pane {
+        padding: 36px 26px;
+    }
+
+    .mobile-login-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--login-text-dark);
+    }
+
+    .mobile-login-brand img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+    }
+}

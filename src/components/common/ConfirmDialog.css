@@ -1,0 +1,170 @@
+/* Hộp thoại xác nhận dùng chung */
+.app-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(15 23 42 / 55%);
+    backdrop-filter: blur(5px);
+    animation: app-overlay-in .18s ease;
+}
+
+.app-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    padding: 28px;
+    border: 1px solid rgb(226 232 240 / 80%);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 22%);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    animation: app-dialog-in .22s ease;
+}
+
+.app-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.app-dialog-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 22px;
+}
+
+.app-dialog-icon.success {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.app-dialog-icon.danger {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.app-dialog-title {
+    margin: 2px 0 7px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.app-dialog-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.app-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.app-dialog-btn {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.app-dialog-btn:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.app-dialog-btn.confirm {
+    color: #fff;
+}
+
+.app-dialog-btn.confirm.primary {
+    border-color: #4f46e5;
+    background: #4f46e5;
+}
+
+.app-dialog-btn.confirm.primary:hover:not(:disabled) {
+    border-color: #4338ca;
+    background: #4338ca;
+    box-shadow: 0 4px 10px rgb(79 70 229 / 20%);
+}
+
+.app-dialog-btn.confirm.success {
+    border-color: #059669;
+    background: #059669;
+}
+
+.app-dialog-btn.confirm.success:hover:not(:disabled) {
+    border-color: #047857;
+    background: #047857;
+    box-shadow: 0 4px 10px rgb(5 150 105 / 22%);
+}
+
+.app-dialog-btn.confirm.danger {
+    border-color: #e11d48;
+    background: #e11d48;
+}
+
+.app-dialog-btn.confirm.danger:hover:not(:disabled) {
+    border-color: #be123c;
+    background: #be123c;
+    box-shadow: 0 4px 10px rgb(225 29 72 / 22%);
+}
+
+.app-dialog-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+@keyframes app-overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes app-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .app-dialog {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .app-dialog-title {
+        font-size: 16px;
+    }
+
+    .app-dialog-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}

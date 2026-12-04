@@ -1,0 +1,146 @@
+/* =========================
+   MODERN BOOK SEARCH BAR
+========================= */
+.search-card {
+  margin-bottom: 24px;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  transition: all 0.25s ease;
+}
+
+.search-card:hover {
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  border-color: #cbd5e1;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Ô nhập liệu */
+.search-input-wrapper {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--ob-primary, #d96b43);
+  background: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(217, 107, 67, 0.12);
+}
+
+.search-icon {
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.search-input-wrapper:focus-within .search-icon {
+  color: var(--ob-primary, #d96b43);
+}
+
+.search-input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none !important;
+  outline: none !important;
+  background: transparent;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Nút xóa nhanh từ khóa (X) */
+.search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.search-clear:hover {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+/* Nút Tìm kiếm (Cùng hàng, thiết kế đồng bộ) */
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--ob-primary, #d96b43);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(217, 107, 67, 0.2);
+}
+
+.search-button:hover {
+  background-color: #c55a33;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(217, 107, 67, 0.3);
+}
+
+.search-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive trên di động */
+@media (max-width: 576px) {
+  .search-card {
+    padding: 6px;
+  }
+
+  .search-form {
+    gap: 8px;
+  }
+
+  .search-button {
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+}

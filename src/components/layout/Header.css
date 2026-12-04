@@ -1,0 +1,423 @@
+/* ===== 1. CỐ ĐỊNH HEADER TRÊN CÙNG (STICKY) ===== */
+.ob-header-wrapper {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.ob-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== 2. TOP ANNOUNCEMENT BAR (THANH TRÊN CÙNG) ===== */
+.ob-top-bar {
+    background-color: #faf7f2;
+    border-bottom: 1px solid #f1ece4;
+    font-size: 12.5px;
+    color: var(--ob-text-muted, #64748b);
+    padding: 7px 0;
+}
+
+.ob-top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ob-top-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ob-top-links a {
+    color: var(--ob-text-muted, #64748b);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.ob-top-links a:hover {
+    color: var(--ob-primary, #d96b43);
+}
+
+.ob-badge-mini {
+    background: var(--ob-primary, #d96b43);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.ob-top-announcement {
+    font-weight: 500;
+}
+
+/* ===== 3. MAIN NAVIGATION & BRAND LOGO ===== */
+.ob-main-header {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ob-border, #e2e8f0);
+}
+
+.ob-main-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ob-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Khung logo: cố định 44x44 để ảnh luôn vuông */
+.ob-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    overflow: hidden;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+
+.ob-logo .brand-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ob-logo .brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Link bao quanh tên thương hiệu: co giãn theo chữ, không cắt */
+.ob-brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+    margin-left: -20px;
+}
+
+.brand-highlight {
+    color: var(--ob-primary, #d96b43);
+}
+
+/* ===== 4. USER ACTIONS & ĐỒNG BỘ BUTTONS ===== */
+.ob-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ob-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ob-user-name {
+    font-size: 13.5px;
+    color: #475569;
+}
+
+.ob-auth-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Kiểu nút chuẩn chung cho tất cả Menu Link & Buttons */
+.ob-auth-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--ob-radius-pill, 999px);
+    background-color: transparent;
+    color: var(--ob-text-dark, #0f172a);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+/* Hiệu ứng Hover chung mượt mà */
+.ob-auth-link:hover {
+    color: var(--ob-primary, #d96b43);
+    background-color: rgba(217, 107, 67, 0.08);
+    border-color: rgba(217, 107, 67, 0.25);
+}
+
+/* Mục menu đang được chọn (NavLink thêm class "active") */
+.ob-auth-link.active {
+    color: var(--ob-primary, #d96b43);
+    background-color: rgba(217, 107, 67, 0.08);
+    border-color: rgba(217, 107, 67, 0.25);
+}
+
+/* Nút Đăng xuất dạng Soft-Red khi Hover */
+.ob-btn-logout:hover {
+    color: #e11d48;
+    background-color: #fff1f2;
+    border-color: #ffe4e6;
+}
+
+/* Nút Tạo tài khoản điểm nhấn (Tùy chọn) */
+.ob-auth-link-primary {
+    background-color: var(--ob-primary, #d96b43);
+    color: #ffffff !important;
+}
+
+.ob-auth-link-primary:hover {
+    background-color: #c55a33;
+    border-color: #c55a33;
+}
+
+/* ===== USER ACCOUNT DROPDOWN (OPENBOOX STYLE) ===== */
+.ob-account-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ob-account-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 6px;
+    background-color: #faf7f2;
+    border: 1px solid #eadfd3;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #0f172a;
+    transition: all 0.2s ease;
+}
+
+.ob-account-trigger:hover,
+.ob-account-trigger.open {
+    background-color: #fff7ed;
+    border-color: var(--ob-primary, #d96b43);
+    box-shadow: 0 4px 12px rgba(217, 107, 67, 0.12);
+}
+
+.ob-account-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d96b43 0%, #b84822 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ob-account-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ob-account-chevron {
+    color: #64748b;
+    transition: transform 0.2s ease;
+}
+
+.ob-account-trigger.open .ob-account-chevron {
+    transform: rotate(180deg);
+    color: var(--ob-primary, #d96b43);
+}
+
+/* Hộp thoại Popover thả xuống */
+.ob-account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 270px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.16);
+    padding: 8px;
+    z-index: 1200;
+    animation: obDropdownFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes obDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ob-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 12px;
+}
+
+.ob-dropdown-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #d96b43 0%, #ea580c 100%);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ob-dropdown-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ob-dropdown-user-info strong {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ob-dropdown-user-info span {
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ob-role-tag {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff7ed;
+    color: #c2410c !important;
+    font-size: 10.5px !important;
+    font-weight: 700;
+    border: 1px solid #fed7aa;
+}
+
+.ob-dropdown-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 4px 6px;
+}
+
+.ob-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ob-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.ob-dropdown-item svg {
+    color: #64748b;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+}
+
+.ob-dropdown-item:hover {
+    background: #fff7ed;
+    color: var(--ob-primary, #d96b43);
+}
+
+.ob-dropdown-item:hover svg {
+    color: var(--ob-primary, #d96b43);
+}
+
+.ob-dropdown-logout {
+    color: #e11d48;
+}
+
+.ob-dropdown-logout svg {
+    color: #e11d48;
+}
+
+.ob-dropdown-logout:hover {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.ob-dropdown-logout:hover svg {
+    color: #be123c;
+}
+
+@media (max-width: 640px) {
+    .ob-account-name {
+        display: none;
+    }
+
+    .ob-account-trigger {
+        padding: 4px 8px 4px 4px;
+    }
+}
